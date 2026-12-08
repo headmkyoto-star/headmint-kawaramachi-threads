@@ -2,6 +2,11 @@ name: Threads自動投稿 - ヘッドミント京都河原町店
 
 on:
   workflow_dispatch:  # cron-job.org からHTTPで呼び出す（毎日 7,10,13,17,21時 JST）
+    inputs:
+      force:
+        description: 'オフの曜日・時間でも投稿する（手動テスト用）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,6 +23,7 @@ jobs:
       - run: pip install requests
       - env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          FORCE_POST: ${{ inputs.force }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
